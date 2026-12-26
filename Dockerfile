@@ -51,5 +51,7 @@ RUN set -x \
     && adduser -u 82 -D -S -G www-data www-data
 
 EXPOSE 9090
+HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --start-interval=1s \
+  CMD wget -q -O /dev/null http://127.0.0.1:9090/api/v1/scrape-recipe/supported-hosts || exit 1
 
 CMD ["./start.sh"]
