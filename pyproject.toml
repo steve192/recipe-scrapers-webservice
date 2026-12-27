@@ -1,6 +1,6 @@
 [project]
 name = "recipe-scrapers-webservice"
-version = "1.22.8"
+version = "1.23.0"
 description = ""
 authors = [
     {name = "Your Name",email = "you@example.com"}
