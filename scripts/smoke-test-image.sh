@@ -27,11 +27,12 @@ port=$(docker port "$container" 9090/tcp | head -n 1 | sed 's/.*://')
 base="http://127.0.0.1:$port"
 
 for _ in $(seq 1 50); do
-  if curl -s -o /dev/null "$base/"; then
-    break
-  fi
+  health=$(docker inspect -f '{{.State.Health.Status}}' "$container")
+  [ "$health" != healthy ] || break
   sleep 0.2
 done
+[ "$health" = healthy ] || fail "the image's HEALTHCHECK does not pass (last status: $health)"
+echo "ok   healthy"
 
 hosts=$(curl -fsS "$base/api/v1/scrape-recipe/supported-hosts") \
   || fail "/api/v1/scrape-recipe/supported-hosts did not answer with 2xx"
